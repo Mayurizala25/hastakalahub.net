@@ -1,0 +1,130 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - HastkalaHub</title>
+
+    <!-- ❌ IMPORTANT: user layout na load thay -->
+    @{
+        Layout = null;
+    }
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        .sidebar-link:hover {
+            background-color: #eff6ff;
+            color: #3b82f6;
+        }
+
+        .active-link {
+            background-color: #eff6ff;
+            color: #3b82f6;
+            border-right: 4px solid #3b82f6;
+        }
+    </style>
+</head>
+
+<body class="flex h-screen overflow-hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="w-64 bg-white border-r border-gray-200 flex-shrink-0 hidden md:flex flex-col">
+        <div class="p-6 flex items-center gap-3">
+            <div class="w-10 h-10 bg-indigo-600 rounded-lg flex items-center justify-center text-white font-bold text-xl">H</div>
+            <span class="text-xl font-bold text-gray-800">HastkalaHub</span>
+        </div>
+
+        <nav class="mt-4 flex-1 px-4 space-y-2">
+            <a href="@Url.Action("Dashboard", "Admin")" class="sidebar-link active-link flex items-center gap-3 p-3 rounded-lg text-gray-600 transition-all">
+                <i class="fa-solid fa-table-columns w-5"></i> Dashboard
+            </a>
+
+            <a href="@Url.Action("ManageUsers", "Admin")" class="sidebar-link flex items-center gap-3 p-3 rounded-lg text-gray-600">
+                <i class="fa-solid fa-users w-5"></i> Manage Users
+            </a>
+
+            <a href="@Url.Action("ManageProducts", "Admin")" class="sidebar-link flex items-center gap-3 p-3 rounded-lg text-gray-600">
+                <i class="fa-solid fa-box w-5"></i> Manage Products
+            </a>
+
+            <a href="@Url.Action("ManageCategories", "Admin")" class="sidebar-link flex items-center gap-3 p-3 rounded-lg text-gray-600">
+                <i class="fa-solid fa-list w-5"></i> Manage Categories
+            </a>
+
+            <a href="@Url.Action("ManageMessages", "Admin")" class="sidebar-link flex items-center gap-3 p-3 rounded-lg text-gray-600">
+                <i class="fa-solid fa-envelope w-5"></i> Customer Contact
+            </a>
+
+            <a href="@Url.Action("OrdersManagement", "Admin")" class="sidebar-link flex items-center gap-3 p-3 rounded-lg text-gray-600">
+                <i class="fa-solid fa-cart-shopping w-5"></i> Orders
+            </a>
+
+
+            <a href="@Url.Action("ManageFeedback", "Admin")" class="sidebar-link flex items-center gap-3 p-3 rounded-lg text-gray-600">
+                <i class="fa-solid fa-chart-line w-5"></i> Feedback
+            </a>
+
+        </nav>
+
+        <form asp-controller="Admin" asp-action="Logout" method="post">
+            <button type="submit" class="flex items-center gap-3 p-3 w-full text-red-500 hover:bg-red-50 rounded-lg transition-all">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </button>
+        </form>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="flex-1 flex flex-col overflow-hidden">
+
+        <!-- HEADER -->
+        <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-8 flex-shrink-0">
+
+            <!-- SEARCH -->
+            <div class="relative w-96">
+                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </span>
+                <input type="text" class="block w-full pl-10 pr-3 py-2 border border-gray-200 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" placeholder="Search...">
+            </div>
+
+            <!-- RIGHT SIDE -->
+            <div class="flex items-center gap-6">
+
+                <!-- 🔥 ONLY NOTIFICATION (wishlist/cart remove) -->
+                <button class="relative text-gray-500 hover:text-gray-700">
+                    <i class="fa-regular fa-bell text-xl"></i>
+                    <span class="absolute -top-1 -right-1 bg-orange-500 text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full">5</span>
+                </button>
+
+                <!-- USER -->
+                <div class="flex items-center gap-3">
+                    <div class="text-right">
+                        <p class="text-sm font-bold text-gray-800">Admin User</p>
+                        <p class="text-[11px] text-gray-500">admin@hastalahub.com</p>
+                    </div>
+                    <div class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center text-orange-600 font-bold">
+                        AU
+                    </div>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- BODY -->
+        <main class="flex-1 overflow-y-auto p-8">
+            @RenderBody()
+        </main>
+    </div>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

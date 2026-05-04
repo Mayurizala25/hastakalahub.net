@@ -1,0 +1,79 @@
+﻿@model HastkalaHub.Models.ReviewViewModel
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="p-6 space-y-6">
+    <div class="flex items-center justify-between">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-800">Reviews & Ratings</h1>
+            <p class="text-gray-600 text-sm mt-1">Moderate customer reviews</p>
+        </div>
+        <div class="text-right">
+            <p class="text-sm text-gray-600">Average Rating</p>
+            <div class="flex items-center gap-2 mt-1">
+                <span class="text-2xl font-bold text-gray-800">@Model.AverageRating.ToString("0.0")</span>
+                <i class="fa-solid fa-star text-yellow-400 text-xl"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-lg p-4 border border-gray-200 shadow-sm">
+        <form method="get" class="flex flex-col sm:flex-row gap-4">
+            <div class="flex items-center gap-2 bg-gray-100 rounded-lg px-3 py-2 flex-1">
+                <i class="fa-solid fa-magnifying-glass text-gray-400"></i>
+                <input type="text" name="searchTerm" value="@Model.SearchTerm" placeholder="Search by product, user..." class="bg-transparent border-none outline-none text-sm w-full" />
+            </div>
+            <div class="flex gap-2">
+                <button type="submit" name="filterStatus" value="all" class="px-4 py-2 rounded-lg text-sm @(Model.FilterStatus == "all" ? "bg-blue-600 text-white" : "bg-gray-100")">All</button>
+                <button type="submit" name="filterStatus" value="pending" class="px-4 py-2 rounded-lg text-sm @(Model.FilterStatus == "pending" ? "bg-blue-600 text-white" : "bg-gray-100")">Pending</button>
+                <button type="submit" name="filterStatus" value="approved" class="px-4 py-2 rounded-lg text-sm @(Model.FilterStatus == "approved" ? "bg-blue-600 text-white" : "bg-gray-100")">Approved</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="space-y-4">
+        @foreach (var review in Model.Reviews)
+        {
+            <div class="bg-white rounded-lg p-6 border border-gray-200 shadow-sm relative">
+                <div class="flex items-start justify-between">
+                    <div class="flex gap-4">
+                        <div class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center font-bold text-orange-600">
+                            @review.User[0]
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">@review.User</h4>
+                            <p class="text-xs text-gray-500">@review.Product</p>
+                            <div class="flex text-yellow-400 my-2">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    <i class="@(i <= review.Rating ? "fa-solid fa-star" : "fa-regular fa-star")"></i>
+                                }
+                                <span class="text-gray-400 text-xs ml-2">@review.Date.ToString("dd/MM/yyyy")</span>
+                            </div>
+                            <p class="text-sm text-gray-700">@review.Comment</p>
+                        </div>
+                    </div>
+                    <span class="px-3 py-1 rounded-full text-xs font-bold @(review.Status == "approved" ? "bg-green-100 text-green-700" : "bg-yellow-100 text-yellow-700")">
+                        @review.Status.ToUpper()
+                    </span>
+                </div>
+
+                <div class="mt-4 flex gap-2 border-t pt-4">
+                    <button class="text-blue-600 text-sm border px-3 py-1 rounded-md hover:bg-blue-50">View Product</button>
+                    <form asp-action="UpdateReviewStatus" method="post">
+                        <input type="hidden" name="id" value="@review.Id" />
+                        @if (review.Status != "approved")
+                        {
+                            <button name="status" value="approved" class="text-green-600 text-sm border px-3 py-1 rounded-md hover:bg-green-50">Approve</button>
+                        }
+                        @if (review.Status != "rejected")
+                        {
+                            <button name="status" value="rejected" class="text-red-600 text-sm border px-3 py-1 rounded-md hover:bg-red-50">Reject</button>
+                        }
+                    </form>
+                </div>
+            </div>
+        }
+    </div>
+</div>

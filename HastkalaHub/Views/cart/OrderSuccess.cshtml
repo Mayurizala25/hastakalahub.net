@@ -1,0 +1,82 @@
+﻿@using HastkalaHub.Models 
+@model HastkalaHub.Models.OrderConfirmationViewModel
+
+<div style="background:#f8f5f0; min-height:100vh; padding:60px 0;">
+    <div class="container text-center">
+
+        <!-- SUCCESS ICON -->
+        <div style="font-size:60px; color:#4CAF50;">
+            ✔
+        </div>
+
+        <!-- TITLE -->
+        <h2 style="margin-top:15px; font-weight:600;">
+            Thank You for Your Order!
+        </h2>
+
+        <p style="color:gray;">
+            Your order has been successfully placed and is being processed.
+        </p>
+
+        <!-- ORDER BOX -->
+        <div style="max-width:500px; margin:30px auto; background:white; padding:20px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.08);">
+
+            <div style="display:flex; justify-content:space-between;">
+                <span>Order Number</span>
+                <strong>@Model.OrderNumber</strong>
+            </div>
+
+            <hr />
+
+            <div style="display:flex; justify-content:space-between;">
+                <span>Estimated Delivery</span>
+                <strong>@Model.EstimatedDelivery.ToString("dd MMMM yyyy")</strong>
+            </div>
+
+        </div>
+
+        <!-- WHAT NEXT -->
+        <div style="max-width:600px; margin:auto; background:#fff7f0; padding:25px; border-radius:12px;">
+
+            <h5 style="margin-bottom:20px;">What Happens Next?</h5>
+
+            <div style="text-align:left;">
+
+                <p>
+                    📧 <strong>Order Confirmation Email</strong><br />
+                    <small>We’ve sent a confirmation email with your order details.</small>
+                </p>
+
+                <p>
+                    📦 <strong>Order Processing</strong><br />
+                    <small>Your items are being prepared for shipment.</small>
+                </p>
+
+                <p>
+                    🚚 <strong>Delivery Updates</strong><br />
+                    <small>You’ll receive tracking details once shipped.</small>
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- BUTTONS -->
+        <div style="margin-top:30px;">
+            <a href="/Product/Index"
+               style="background:#8b4513; color:white; padding:10px 25px; border-radius:6px; text-decoration:none;">
+                Continue Shopping
+            </a>
+
+            <a href="/Feedback/Index"
+               style="margin-left:10px; padding:10px 25px; border:1px solid #ccc; border-radius:6px; text-decoration:none; color:black;">
+                Share Feedback
+            </a>
+        </div>
+
+        <p style="margin-top:20px; color:gray; font-size:13px;">
+            Need help with your order? Contact our support team
+        </p>
+
+    </div>
+</div>

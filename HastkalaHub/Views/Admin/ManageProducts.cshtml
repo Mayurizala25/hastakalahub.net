@@ -1,0 +1,120 @@
+﻿@model HastkalaHub.Models.ProductViewModel
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="p-6 space-y-6">
+    <div class="flex items-center justify-between">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-800">Manage Products</h1>
+            <p class="text-gray-600 text-sm mt-1">View and manage all products</p>
+        </div>
+
+        <a asp-action="AddProduct" asp-controller="Admin" class="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors no-underline">
+            <i class="fa-solid fa-plus"></i> Add Product
+        </a>
+    </div>
+
+    <form method="get" asp-action="ManageProducts" class="bg-white rounded-lg p-4 border border-gray-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row gap-4">
+            <div class="flex items-center gap-2 bg-gray-100 rounded-lg px-3 py-2 flex-1 border border-gray-200">
+                <i class="fa-solid fa-magnifying-glass text-gray-400"></i>
+                <input type="text" name="searchTerm" value="@Model.SearchTerm" placeholder="Search by product name or artisan..."
+                       class="bg-transparent border-none outline-none text-sm flex-1 text-gray-700">
+            </div>
+            <select name="category" onchange="this.form.submit()" class="px-4 py-2 rounded-lg border border-gray-300 text-sm text-gray-700 focus:ring-2 focus:ring-blue-500">
+                <option value="all">All Categories</option>
+                @foreach (var cat in Model.Categories)
+                {
+                    <!option value="@cat" @(Model.SelectedCategory == cat ? "selected" : "")>@cat</!option>
+                }
+            </select>
+            <button type="submit" class="bg-gray-800 text-white px-6 py-2 rounded-lg text-sm">Search</button>
+        </div>
+    </form>
+
+    <div class="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
+        <table class="w-full">
+            <thead class="bg-gray-50 border-b border-gray-200">
+                <tr class="text-xs font-bold text-gray-500 uppercase tracking-wider">
+                    <th class="px-6 py-4 text-left">Product</th>
+                    <th class="px-6 py-4 text-left">Price</th>
+                    <th class="px-6 py-4 text-left">Category</th>
+                    <th class="px-6 py-4 text-left">Artisan</th>
+                    <th class="px-6 py-4 text-left">Stock</th>
+                    <th class="px-6 py-4 text-left">Status</th>
+                    <th class="px-6 py-4 text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">
+                @foreach (var product in Model.Products)
+                {
+                    <tr class="hover:bg-gray-50 transition-colors">
+                        <td class="px-6 py-4 flex items-center gap-3">
+                            <div class="w-10 h-10 bg-gray-200 rounded flex items-center justify-center">
+                                @if (!string.IsNullOrEmpty(product.Image))
+                                {
+                                    <img src="@product.Image" class="w-10 h-10 rounded object-cover" />
+                                }
+                                else
+                                {
+                                    <i class="fa-solid fa-image text-gray-400"></i>
+                                }
+                            </div>
+                            <span class="text-sm font-medium">@product.Name</span>
+                        </td>
+                        <td class="px-6 py-4 text-sm font-bold">₹@product.Price.ToString("N0")</td>
+                        <td class="px-6 py-4 text-sm text-gray-500">@product.Category</td>
+                        <td class="px-6 py-4 text-sm text-gray-500">@product.Artisan</td>
+                        <td class="px-6 py-4">
+                            <span class="text-sm @(product.Stock == 0 ? "text-red-600 font-bold" : product.Stock < 10 ? "text-orange-600 font-bold" : "")">
+                                @product.Stock
+                            </span>
+                        </td>
+                        <td class="px-6 py-4">
+                            <form asp-action="ToggleStatus" method="post">
+                                <input type="hidden" name="id" value="@product.Id" />
+                                <button type="submit" class="px-3 py-1 rounded-full text-[10px] font-bold uppercase transition-all @(product.Status == "active" ? "bg-green-100 text-green-600 hover:bg-green-200" : "bg-gray-100 text-gray-500 hover:bg-gray-200")">
+                                    @product.Status
+                                </button>
+                            </form>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="flex justify-center gap-3">
+                                <a asp-action="EditProduct" asp-route-id="@product.Id" class="text-gray-400 hover:text-blue-600">
+                                    <i class="fa-regular fa-pen-to-square"></i>
+                                </a>
+
+                                <form asp-action="DeleteProduct" method="post" onsubmit="return confirm('Are you sure?')">
+                                    <input type="hidden" name="id" value="@product.Id" />
+                                    <button type="submit" class="text-gray-400 hover:text-red-600">
+                                        <i class="fa-regular fa-trash-can"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+            <p class="text-gray-500 text-xs font-bold uppercase">Total Products</p>
+            <p class="text-2xl font-bold mt-1">@Model.Products.Count</p>
+        </div>
+        <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-sm border-l-4 border-l-green-500">
+            <p class="text-gray-500 text-xs font-bold uppercase">Active Products</p>
+            <p class="text-2xl font-bold text-green-600 mt-1">@Model.Products.Count(p => p.Status == "active")</p>
+        </div>
+        <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-sm border-l-4 border-l-red-500">
+            <p class="text-gray-500 text-xs font-bold uppercase">Out of Stock</p>
+            <p class="text-2xl font-bold text-red-600 mt-1">@Model.Products.Count(p => p.Stock == 0)</p>
+        </div>
+        <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-sm border-l-4 border-l-orange-500">
+            <p class="text-gray-500 text-xs font-bold uppercase">Low Stock</p>
+            <p class="text-2xl font-bold text-orange-600 mt-1">@Model.Products.Count(p => p.Stock > 0 && p.Stock < 10)</p>
+        </div>
+    </div>
+</div>

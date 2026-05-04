@@ -1,0 +1,133 @@
+﻿@model HastkalaHub.Models.DashboardViewModel
+@using System.Text.Json
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    var labelsJson = JsonSerializer.Serialize(ViewBag.ChartLabels ?? new string[] { "Jan","Feb","Mar","Apr","May","Jun" });
+    var dataJson = JsonSerializer.Serialize(ViewBag.ChartData ?? new decimal[] { 0,0,0,0,0,0 });
+    var statusLabelsJson = JsonSerializer.Serialize(ViewBag.StatusLabels ?? new string[] { "Delivered","Shipped","Processing" });
+    var statusDataJson = JsonSerializer.Serialize(ViewBag.StatusData ?? new int[] { 0,0,0 });
+}
+
+@* Minimal summary row showing counts. Does not change existing design layout; simple badges only. *@
+<div class="mb-6 grid grid-cols-2 md:grid-cols-5 gap-4">
+    <div class="bg-white p-4 rounded shadow-sm text-center">
+        <div class="text-sm text-gray-500">Total Users</div>
+        <div class="text-xl font-bold">@((ViewBag.TotalUsers ?? 0).ToString())</div>
+    </div>
+    <div class="bg-white p-4 rounded shadow-sm text-center">
+        <div class="text-sm text-gray-500">Total Products</div>
+        <div class="text-xl font-bold">@((ViewBag.TotalProducts ?? 0).ToString())</div>
+    </div>
+    <div class="bg-white p-4 rounded shadow-sm text-center">
+        <div class="text-sm text-gray-500">Total Orders</div>
+        <div class="text-xl font-bold">@((ViewBag.TotalOrders ?? 0).ToString())</div>
+    </div>
+    <div class="bg-white p-4 rounded shadow-sm text-center">
+        <div class="text-sm text-gray-500">Cart Items</div>
+        <div class="text-xl font-bold">@((ViewBag.TotalCartItems ?? 0).ToString())</div>
+    </div>
+    <div class="bg-white p-4 rounded shadow-sm text-center">
+        <div class="text-sm text-gray-500">Wishlist Items</div>
+        <div class="text-xl font-bold">@((ViewBag.TotalWishlist ?? 0).ToString())</div>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
+        <h3 class="font-bold mb-4">Revenue Overview</h3>
+        <div style="height:360px; width:100%;">
+            <canvas id="revenueChart" style="height:100%; width:100%;" ></canvas>
+        </div>
+    </div>
+
+    <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
+        <h3 class="font-bold mb-4">Order Status Distribution</h3>
+        <div style="height:360px; width:100%;">
+            <canvas id="statusChart" style="height:100%; width:100%;" ></canvas>
+        </div>
+    </div>
+
+    <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
+        <h3 class="font-bold mb-4">Recent Orders</h3>
+        @foreach (var order in Model.RecentOrders)
+        {
+            <div class="flex justify-between items-center py-3 border-b border-gray-50">
+                <div>
+                    <p class="font-medium text-sm">@order.OrderId</p>
+                    <p class="text-xs text-gray-500">@order.Customer</p>
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs @(order.Status == "Shipped" ? "bg-orange-100 text-orange-600" : "bg-blue-100 text-blue-600")">
+                    @order.Status
+                </span>
+            </div>
+        }
+    </div>
+
+    <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
+        <h3 class="font-bold mb-4">Top Products</h3>
+        @foreach (var product in Model.TopProducts)
+        {
+            <div class="flex items-center gap-4 py-3">
+                <div class="w-8 h-8 bg-gray-100 rounded flex items-center justify-center font-bold">1</div>
+                <div class="flex-1">
+                    <p class="text-sm font-medium">@product.Name</p>
+                    <p class="text-xs text-gray-500">@product.Sales sales</p>
+                </div>
+                <p class="font-bold">₹@product.Total</p>
+            </div>
+        }
+    </div>
+</div>
+
+@* Insert a hidden container that stores pre-serialized JSON data *@
+<div id="dashboard-data" style="display:none"
+     data-labels='@labelsJson'
+     data-data='@dataJson'
+     data-status-labels='@statusLabelsJson'
+     data-status-data='@statusDataJson'></div>
+
+<script>
+    (function () {
+        var container = document.getElementById('dashboard-data');
+        var revenueLabels = [];
+        var revenueData = [];
+        var statusLabels = [];
+        var statusData = [];
+
+        try {
+            if (container && container.dataset) {
+                revenueLabels = JSON.parse(container.dataset.labels || '[]');
+                revenueData = JSON.parse(container.dataset.data || '[]');
+                statusLabels = JSON.parse(container.dataset.statusLabels || '[]');
+                statusData = JSON.parse(container.dataset.statusData || '[]');
+            }
+        } catch (e) {
+            console.error('Failed to parse dashboard data JSON', e);
+            revenueLabels = ['Jan','Feb','Mar','Apr','May','Jun'];
+            revenueData = [0,0,0,0,0,0];
+            statusLabels = ['Delivered','Shipped','Processing'];
+            statusData = [0,0,0];
+        }
+
+        // Revenue line chart
+        new Chart(document.getElementById('revenueChart'), {
+            type: 'line',
+            data: {
+                labels: revenueLabels,
+                datasets: [{ label: 'Revenue', data: revenueData, borderColor: '#3b82f6', tension: 0.4 }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+
+        // Status pie chart
+        new Chart(document.getElementById('statusChart'), {
+            type: 'pie',
+            data: {
+                labels: statusLabels,
+                datasets: [{ data: statusData, backgroundColor: ['#10b981', '#f97316', '#3b82f6', '#ef4444', '#a78bfa'] }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+    })();
+</script>

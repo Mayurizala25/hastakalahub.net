@@ -1,0 +1,127 @@
+﻿@{
+    ViewBag.Title = "About";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        background-color: #f5efe6;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .about-container {
+        max-width: 1100px;
+        margin: 60px auto;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .about-title {
+        font-size: 36px;
+        font-weight: bold;
+        color: #4a2c1d;
+        margin-bottom: 10px;
+    }
+
+    .about-subtitle {
+        color: #6e5849;
+        max-width: 700px;
+        margin: auto;
+        margin-bottom: 40px;
+        line-height: 1.6;
+    }
+
+    .about-content {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        margin-top: 40px;
+    }
+
+    .about-image img {
+        width: 100%;
+        max-width: 500px;
+        border-radius: 12px;
+    }
+
+    .about-text {
+        text-align: left;
+    }
+
+    .about-text h3 {
+        margin-bottom: 10px;
+        color: #4a2c1d;
+    }
+
+    .about-text p {
+        color: #6e5849;
+        line-height: 1.7;
+        margin-bottom: 15px;
+    }
+
+    .values-section {
+        margin-top: 80px;
+    }
+
+    .values-section h2 {
+        color: #4a2c1d;
+        margin-bottom: 10px;
+    }
+
+    .values-section p {
+        color: #6e5849;
+    }
+
+    /* RESPONSIVE */
+    @@media (max-width: 768px) .about-content {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .about-text {
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="about-container">
+
+    <h1 class="about-title">About HastakalaHub</h1>
+
+    <p class="about-subtitle">
+        HastakalaHub is more than just a marketplace—it's a celebration of handmade artistry,
+        traditional craftsmanship, and the talented artisans who keep these ancient skills alive.
+    </p>
+
+    <div class="about-content">
+
+        <div class="about-image">
+            <img src="~/Images/about.jpg" alt="About Image" />
+        </div>
+
+        <div class="about-text">
+            <h3>Our Story</h3>
+
+            <p>
+                Founded in 2024, HastakalaHub was born from a deep appreciation for traditional handicrafts
+                and a desire to preserve these ancient art forms for future generations.
+            </p>
+
+            <p>
+                We recognized that skilled artisans often struggled to reach customers who would truly value their work.
+            </p>
+
+            <p>
+                Today, we connect thousands of artisans with craft enthusiasts worldwide,
+                creating a thriving community that celebrates handmade excellence.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="values-section">
+        <h2>Our Values</h2>
+        <p>These core principles guide everything we do at HastakalaHub</p>
+    </div>
+
+</div>

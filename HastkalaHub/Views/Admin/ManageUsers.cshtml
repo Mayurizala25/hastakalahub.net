@@ -1,0 +1,162 @@
+﻿@model List<HastkalaHub.Models.User>
+
+@{
+    Layout = "_AdminLayout";
+}
+
+<div class="container-fluid p-4 bg-light" style="min-height: 100vh;">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4 class="fw-bold mb-1">Manage Users</h4>
+            <p class="text-muted small mb-0">View and manage all registered users</p>
+        </div>
+        <div class="w-25">
+            @* FIXED: Search ID is used in the script below *@
+            <input type="text" id="userSearch" class="form-control border-0 shadow-sm" placeholder="Search users..." style="border-radius: 8px;">
+        </div>
+    </div>
+
+    @* Replace the existing table block with this corrected table markup and small CSS adjustments.
+       Minimal changes: fixes broken <td> nesting, uses flex for avatar+name, prevents wrapping,
+       keeps all functionality (status link, details, delete) unchanged. *@
+
+    <style>
+        /* Small, local styles to keep table cells aligned and prevent wrapping */
+        .user-cell { white-space: nowrap; }
+        .user-avatar { width:40px; height:40px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; }
+        .user-row .user-name, .user-row .user-email { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .action-buttons { display:flex; gap:8px; align-items:center; justify-content:flex-end; }
+    </style>
+
+    <div class="card border-0 shadow-sm p-0 overflow-hidden" style="border-radius: 15px;">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0" id="userTable">
+                <thead class="bg-white">
+                    <tr class="text-muted small border-bottom">
+                        <th class="ps-4 py-3">USER</th>
+                        <th class="ps-4 py-3">STATUS</th>
+                        <th class="ps-4 py-3">EMAIL</th>
+                        <th class="ps-4 py-3">REGISTRATION DATE</th>
+                        <th class="ps-4 py-3">ORDERS</th>
+                        <th class="ps-4 py-3 text-end">ACTIONS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var user in Model)
+                    {
+                        <tr id="user-row-@user.Id" class="user-row">
+                            <!-- USER column: avatar + name horizontally aligned -->
+                            <td class="ps-4 user-cell">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="user-avatar text-white fw-bold shadow-sm" style="background: linear-gradient(45deg, #8b96f0, #727cf5);">
+                                        @user.FullName.Substring(0, 1).ToUpper()
+                                    </div>
+                                    <div class="d-flex flex-column">
+                                        <span class="fw-semibold user-name">@user.FullName</span>
+                                        <small class="text-muted user-email-small">@user.Email</small>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <!-- STATUS column: clickable badge that toggles status -->
+                            <td class="ps-4">
+                                @{
+                                    var toggleStatus = user.Status == "Active" ? "Inactive" : "Active";
+                                }
+                                <a asp-controller="Admin"
+                                   asp-action="UpdateUserStatus"
+                                   asp-route-id="@user.Id"
+                                   asp-route-status="@toggleStatus"
+                                   class="text-decoration-none">
+                                    <span class="badge @(user.Status == "Active" ? "bg-success" : "bg-secondary")">
+                                        @user.Status
+                                    </span>
+                                </a>
+                            </td>
+
+                            <!-- EMAIL column (kept for clarity; email also shown in small under name) -->
+                            <td class="text-muted small user-email ps-4">@user.Email</td>
+
+                            <!-- REGISTRATION DATE -->
+                            <td class="text-muted small ps-4">@user.RegistrationDate.ToString("dd-MM-yyyy")</td>
+
+                            <!-- ORDERS / OrderCount -->
+                            <td class="fw-bold small text-muted ps-4">@user.OrderCount</td>
+
+                            <!-- ACTIONS: details + delete -->
+                            <td class="text-end pe-4">
+                                <div class="action-buttons">
+                                    <a href="@Url.Action("UserDetails", "Admin", new { id = user.Id })" class="btn btn-sm btn-light border text-muted">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+
+                                    <form asp-action="DeleteUser" asp-controller="Admin" asp-route-id="@user.Id" method="post" onsubmit="return confirm('Are you sure you want to delete this user?');" style="display:inline;">
+                                        <button type="submit" class="btn btn-sm btn-light border text-danger">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    @* Footer cards logic remains same *@
+    <div class="row g-4 mt-2">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-3 border-start border-success border-5" style="border-radius: 12px;">
+                <p class="text-muted small mb-1">Active Users</p>
+                <h3 class="fw-bold mb-0">@Model.Count(u => u.Status == "Active")</h3>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-3 border-start border-secondary border-5" style="border-radius: 12px;">
+                <p class="text-muted small mb-1">Inactive Users</p>
+                <h3 class="fw-bold mb-0">@Model.Count(u => u.Status == "Inactive")</h3>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-3 border-start border-danger border-5" style="border-radius: 12px;">
+                <p class="text-muted small mb-1">Suspended Users</p>
+                <h3 class="fw-bold mb-0">@Model.Count(u => u.Status == "Suspended")</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@* ADDED: Search script to make search work *@
+@* ટેબલના ID અને Class ચેક કરી લેવાના *@
+
+
+@* નીચેની સ્ક્રિપ્ટને @section વગર મૂકી જો જો સર્ચ ન ચાલતું હોય તો *@
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        var searchInput = document.getElementById('userSearch');
+        if(searchInput) {
+            searchInput.addEventListener('keyup', function () {
+                var input = this.value.toLowerCase();
+                var rows = document.querySelectorAll('#userTable tbody tr');
+
+                rows.forEach(function (row) {
+                    var nameElement = row.querySelector('.user-name');
+                    var emailElement = row.querySelector('.user-email');
+
+                    if(nameElement && emailElement) {
+                        var name = nameElement.textContent.toLowerCase();
+                        var email = emailElement.textContent.toLowerCase();
+
+                        if (name.includes(input) || email.includes(input)) {
+                            row.style.display = '';
+                        } else {
+                            row.style.display = 'none';
+                        }
+                    }
+                });
+            });
+        }
+    });
+</script>

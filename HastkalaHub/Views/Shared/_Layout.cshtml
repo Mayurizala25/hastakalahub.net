@@ -1,0 +1,115 @@
+﻿@using Microsoft.AspNetCore.Http
+@{
+    var userId = Context.Session.GetInt32("UserId");
+    var userName = Context.Session.GetString("UserFullName") ?? "";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - HastkalaHub</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI';
+            background: #f5efe6;
+        }
+
+        .navbar-custom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background: white;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 20px;
+            color: #8b4513;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+            .nav-links a {
+                text-decoration: none;
+                color: black;
+                font-size: 15px;
+            }
+
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+            font-size: 20px;
+        }
+
+            .nav-icons a {
+                text-decoration: none;
+                color: black;
+            }
+    </style>
+</head>
+<body>
+    <div class="navbar-custom">
+        <a class="logo" asp-controller="Home" asp-action="Index">🟤 HastkalaHub</a>
+        <div class="nav-links">
+            <a asp-controller="Home" asp-action="Index">Home</a>
+            <a asp-controller="Product" asp-action="Index">Products</a>
+            <a asp-controller="Home" asp-action="About">About</a>
+            <a asp-controller="Home" asp-action="Contact">Contact</a>
+        </div>
+
+        <div class="nav-icons">
+            <a asp-controller="Wishlist" asp-action="Index"><i class="far fa-heart"></i></a>
+            <a asp-controller="Cart" asp-action="Index"><i class="fas fa-shopping-cart"></i></a>
+
+            @if (userId != null)
+            {
+                @* Show Edit Profile and Logout when user logged in *@
+                <a asp-controller="Account" asp-action="EditProfile" class="d-flex align-items-center">
+                    <i class="far fa-user"></i>
+                    <span style="margin-left:6px; font-size:14px;">@(!string.IsNullOrEmpty(userName) ? userName : "Profile")</span>
+                </a>
+
+                <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline" style="display:inline;">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-link p-0" title="Logout" style="color:black;">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </button>
+                </form>
+            }
+            else
+            {
+                @* Show Login / Register when not logged in *@
+                <a asp-controller="Account" asp-action="Login"><i class="far fa-user"></i></a>
+                <a asp-controller="Account" asp-action="Register" class="d-flex align-items-center" style="font-size:14px; text-decoration:none; color:black;">
+                    <span style="margin-left:6px;">Register</span>
+                </a>
+            }
+        </div>
+    </div>
+
+    <main role="main" class="pb-3">
+        @RenderBody()
+    </main>
+
+    <footer class="border-top footer text-muted text-center p-3">
+        <div class="container"> &copy; 2026 - HastkalaHub </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

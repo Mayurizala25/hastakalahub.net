@@ -1,0 +1,52 @@
+﻿@model HastkalaHub.Models.User
+@{
+    Layout = "_AdminLayout";
+}
+
+<div class="container-fluid p-4 bg-light" style="min-height: 100vh;">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <a href="@Url.Action("ManageUsers", "Admin")" class="text-decoration-none text-muted small">
+            <i class="fas fa-arrow-left me-1"></i> Back to User List
+        </a>
+    </nav>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-4 text-center" style="border-radius: 15px;">
+                <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold shadow-sm mx-auto mb-3"
+                     style="width: 80px; height: 80px; background: linear-gradient(45deg, #8b96f0, #727cf5); font-size: 2rem;">
+                    @Model.FullName.Substring(0, 1).ToUpper()
+                </div>
+                <h5 class="fw-bold mb-1">@Model.FullName</h5>
+                <p class="text-muted small mb-3">@Model.Email</p>
+                <span class="badge rounded-pill px-3 py-2 @(Model.Status == "Active" ? "bg-success-subtle text-success border border-success" : "bg-danger-subtle text-danger border border-danger")">
+                    ● @Model.Status
+                </span>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card border-0 shadow-sm p-4" style="border-radius: 15px;">
+                <h6 class="fw-bold border-bottom pb-3 mb-4">Account Information</h6>
+                <div class="row g-4">
+                    <div class="col-6">
+                        <label class="text-muted small d-block">User ID</label>
+                        <span class="fw-semibold">#USR-@Model.Id</span>
+                    </div>
+                    <div class="col-6">
+                        <label class="text-muted small d-block">Registration Date</label>
+                        <span class="fw-semibold">@Model.RegistrationDate.ToString("dd MMMM, yyyy")</span>
+                    </div>
+                    <div class="col-6">
+                        <label class="text-muted small d-block">Total Orders</label>
+                        <span class="fw-semibold">@Model.OrderCount Orders</span>
+                    </div>
+                    <div class="col-6">
+                        <label class="text-muted small d-block">Email Address</label>
+                        <span class="fw-semibold">@Model.Email</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

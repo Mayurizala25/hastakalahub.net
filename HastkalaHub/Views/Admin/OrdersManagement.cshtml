@@ -1,0 +1,175 @@
+﻿@model IEnumerable<HastkalaHub.Models.Order>
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid py-4 bg-light">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold m-0">Orders Management</h2>
+        <span class="text-muted">Total Orders: @Model?.Count()</span>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0"><i class="fa fa-search text-muted"></i></span>
+                        @* Search Input ID connect karyu *@
+                        <input type="text" id="orderSearch" class="form-control border-start-0" placeholder="Search by order ID, user, or product...">
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <div class="btn-group shadow-sm">
+                        <a href="?status=All" class="btn btn-primary px-4">All</a>
+                        <a href="?status=Processing" class="btn btn-outline-secondary px-3">Processing</a>
+                        <a href="?status=Shipped" class="btn btn-outline-secondary px-3">Shipped</a>
+                        <a href="?status=Delivered" class="btn btn-outline-secondary px-3">Delivered</a>
+                        <a href="?status=Cancelled" class="btn btn-outline-secondary px-3">Cancelled</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+            @* ટેબલ આઈડી 'orderTable' અહીં રાખ્યું છે *@
+            <table class="table table-hover align-middle mb-0" id="orderTable">
+                <thead class="bg-light text-muted small text-uppercase">
+                    <tr>
+                        <th class="ps-4">Order ID</th>
+                        <th>User</th>
+                        <th>Product</th>
+                        <th>Amount</th>
+                        <th>Payment</th>
+                        <th>Order Status</th>
+                        <th>Date</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null)
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                @* સર્ચ સ્ક્રિપ્ટ માટે ક્લાસ ઉમેર્યા *@
+                                <td class="ps-4 fw-600 order-id">#@item.OrderNumber</td>
+                                <td class="order-user">@item.CustomerName</td>
+                                <td class="text-muted order-product">@item.ProductName</td>
+                                <td class="fw-bold">₹@item.Amount</td>
+                                <td>
+                                    @if (item.PaymentStatus == "Paid")
+                                    {
+                                        <span class="badge rounded-pill bg-success-light text-success px-3">Paid</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge rounded-pill bg-warning-light text-warning px-3">Pending</span>
+                                    }
+                                </td>
+                                <td class="order-status">
+                                    <form asp-action="UpdateOrderStatus" method="post" class="m-0">
+                                        <input type="hidden" name="orderId" value="@item.Id" />
+                                        <select name="newStatus" class="form-select form-select-sm border-0 bg-status-@item.OrderStatus.ToLower()" onchange="this.form.submit()">
+                                            <option selected disabled>@item.OrderStatus</option>
+                                            <option value="Processing">Processing</option>
+                                            <option value="Shipped">Shipped</option>
+                                            <option value="Delivered">Delivered</option>
+                                            <option value="Cancelled">Cancelled</option>
+                                        </select>
+                                    </form>
+                                </td>
+                                <td class="text-muted">@item.OrderDate.ToString("dd/MM/yyyy")</td>
+                                <td class="text-center">
+                                    @* Eye Button Link Fix કરી *@
+                                    <a href="@Url.Action("OrderDetails", "Admin", new { id = item.OrderNumber })" class="btn btn-link text-muted p-0">
+                                        <i class="fa-regular fa-eye"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Search Functionality
+    document.getElementById('orderSearch').addEventListener('keyup', function () {
+        var input = this.value.toLowerCase();
+        var rows = document.querySelectorAll('#orderTable tbody tr');
+
+        rows.forEach(function (row) {
+            var orderId = row.querySelector('.order-id').textContent.toLowerCase();
+            var user = row.querySelector('.order-user').textContent.toLowerCase();
+            var product = row.querySelector('.order-product').textContent.toLowerCase();
+
+            if (orderId.includes(input) || user.includes(input) || product.includes(input)) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    });
+</script>
+
+<style>
+    .fw-600 {
+        font-weight: 600;
+    }
+
+    .bg-success-light {
+        background-color: #e8f5e9;
+        color: #2e7d32;
+    }
+
+    .bg-warning-light {
+        background-color: #fff8e1;
+        color: #f57f17;
+    }
+
+    .bg-status-processing {
+        background-color: #e3f2fd !important;
+        color: #0d47a1;
+        border-radius: 20px;
+    }
+
+    .bg-status-shipped {
+        background-color: #fff3e0 !important;
+        color: #e65100;
+        border-radius: 20px;
+    }
+
+    .bg-status-delivered {
+        background-color: #e8f5e9 !important;
+        color: #1b5e20;
+        border-radius: 20px;
+    }
+
+    .bg-status-cancelled {
+        background-color: #ffebee !important;
+        color: #b71c1c;
+        border-radius: 20px;
+    }
+
+    .table thead th {
+        border-top: none;
+        font-weight: 600;
+        padding: 15px 10px;
+    }
+
+    .table tbody td {
+        padding: 15px 10px;
+        border-bottom: 1px solid #f8f9fa;
+    }
+
+    .form-select-sm {
+        font-size: 0.85rem;
+        padding: 0.25rem 0.5rem;
+        width: auto !important;
+    }
+</style>

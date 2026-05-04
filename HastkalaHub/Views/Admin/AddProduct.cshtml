@@ -1,0 +1,30 @@
+﻿@model HastkalaHub.Models.ProductItem
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="p-8 max-w-2xl mx-auto">
+    <h2 class="text-xl font-bold mb-4">Add Product</h2>
+
+    <form asp-action="AddProduct" method="post" class="space-y-4">
+
+        <input asp-for="Name" placeholder="Name" class="w-full border p-2" />
+
+        <input asp-for="Image" placeholder="Image URL" class="w-full border p-2" />
+
+        <input asp-for="Price" type="number" placeholder="Price" class="w-full border p-2" />
+
+        <input asp-for="Stock" type="number" placeholder="Stock" class="w-full border p-2" />
+
+        <select asp-for="Category" class="w-full border p-2">
+            @foreach (var c in ViewBag.Categories)
+            {
+                <option value="@c">@c</option>
+            }
+        </select>
+
+        <input asp-for="Artisan" placeholder="Artisan" class="w-full border p-2" />
+
+        <button class="bg-blue-600 text-white px-4 py-2">Save</button>
+    </form>
+</div>

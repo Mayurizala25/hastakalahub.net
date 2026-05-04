@@ -1,0 +1,123 @@
+﻿@model HastkalaHub.Models.Order
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid py-4 bg-light" style="min-height: 100vh;">
+    <div class="mb-4">
+        <a href="@Url.Action("OrdersManagement", "Admin")" class="text-decoration-none text-muted small">
+            <i class="fas fa-arrow-left me-1"></i> Back to Orders
+        </a>
+        <div class="d-flex justify-content-between align-items-center mt-2">
+            <h2 class="fw-bold">Order Details <span class="text-primary">#@Model.OrderNumber</span></h2>
+            <span class="badge rounded-pill px-4 py-2 bg-status-@Model.OrderStatus.ToLower()" style="font-size: 14px;">
+                ● @Model.OrderStatus
+            </span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm mb-4" style="border-radius: 15px;">
+                <div class="card-header bg-white py-3 border-bottom">
+                    <h5 class="mb-0 fw-bold">Product Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex align-items-center p-3 border rounded mb-3">
+                        <div class="flex-shrink-0 bg-light rounded p-2" style="width: 80px; height: 80px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-box fa-2x text-muted"></i>
+                        </div>
+                        <div class="flex-grow-1 ms-4">
+                            <h6 class="fw-bold mb-1">@Model.ProductName</h6>
+                            <p class="text-muted small mb-0">Quantity: 1</p>
+                        </div>
+                        <div class="text-end">
+                            <span class="fw-bold text-primary">₹@Model.Amount</span>
+                        </div>
+                    </div>
+
+                    <div class="border-top pt-3 mt-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Subtotal</span>
+                            <span class="fw-semibold">₹@Model.Amount</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Shipping Fee</span>
+                            <span class="text-success fw-semibold">Free</span>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between">
+                            <h5 class="fw-bold">Total</h5>
+                            <h5 class="fw-bold text-primary">₹@Model.Amount</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm mb-4" style="border-radius: 15px;">
+                <div class="card-body p-4">
+                    <h6 class="fw-bold mb-4 border-bottom pb-2">Customer Details</h6>
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3" style="width: 45px; height: 45px; font-weight: bold;">
+                            @Model.CustomerName.Substring(0, 1).ToUpper()
+                        </div>
+                        <div>
+                            <p class="mb-0 fw-bold">@Model.CustomerName</p>
+                            <p class="mb-0 text-muted small">ID: #USR-@Model.Id</p>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="mb-3">
+                        <label class="text-muted small d-block">Order Date</label>
+                        <span class="fw-semibold small">@Model.OrderDate.ToString("dd MMMM, yyyy HH:mm")</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm" style="border-radius: 15px;">
+                <div class="card-body p-4">
+                    <h6 class="fw-bold mb-4 border-bottom pb-2">Payment Status</h6>
+                    <div class="p-3 rounded @(Model.PaymentStatus == "Paid" ? "bg-success-light" : "bg-warning-light") text-center mb-0">
+                        <i class="fas @(Model.PaymentStatus == "Paid" ? "fa-check-circle text-success" : "fa-clock text-warning") me-2"></i>
+                        <span class="fw-bold @(Model.PaymentStatus == "Paid" ? "text-success" : "text-warning")">
+                            Payment @Model.PaymentStatus
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .bg-success-light {
+        background-color: #e8f5e9;
+    }
+
+    .bg-warning-light {
+        background-color: #fff8e1;
+    }
+
+    /* Status Colors */
+    .bg-status-processing {
+        background-color: #e3f2fd !important;
+        color: #0d47a1;
+    }
+
+    .bg-status-shipped {
+        background-color: #fff3e0 !important;
+        color: #e65100;
+    }
+
+    .bg-status-delivered {
+        background-color: #e8f5e9 !important;
+        color: #1b5e20;
+    }
+
+    .bg-status-cancelled {
+        background-color: #ffebee !important;
+        color: #b71c1c;
+    }
+</style>

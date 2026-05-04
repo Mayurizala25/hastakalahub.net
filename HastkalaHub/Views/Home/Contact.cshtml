@@ -1,0 +1,170 @@
+﻿@model HastkalaHub.Models.ContactViewModel
+
+@{
+    ViewBag.Title = "Contact";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        background-color: #f5efe6;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .contact-container {
+        max-width: 1100px;
+        margin: 50px auto;
+    }
+
+    .title {
+        text-align: center;
+        font-size: 32px;
+        font-weight: bold;
+        color: #4a2c1d;
+    }
+
+    .subtitle {
+        text-align: center;
+        color: #6e5849;
+        margin-bottom: 40px;
+    }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+
+    .info-card {
+        background: white;
+        padding: 15px;
+        border-radius: 10px;
+        text-align: center;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .form-section {
+        display: flex;
+        gap: 20px;
+    }
+
+    .form-box {
+        flex: 2;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+    }
+
+    .side-box {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .card {
+        background: #f9f5f1;
+        padding: 15px;
+        border-radius: 10px;
+    }
+
+    .form-group {
+        margin-bottom: 10px;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 8px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+    }
+
+    .btn-submit {
+        width: 100%;
+        background: #8b4513;
+        color: white;
+        padding: 10px;
+        border: none;
+        border-radius: 6px;
+    }
+
+    .text-danger {
+        color: red;
+        font-size: 12px;
+    }
+</style>
+
+<div class="contact-container">
+
+    <h2 class="title">Contact Us</h2>
+    <p class="subtitle">We’re here to help. Reach out anytime!</p>
+
+    <!-- TOP INFO -->
+    <div class="info-grid">
+        <div class="info-card">📧 Email<br />support@hastakalahub.com</div>
+        <div class="info-card">📞 Call<br />+91 98765 43210</div>
+        <div class="info-card">📍 Address<br />Mumbai, India</div>
+        <div class="info-card">⏰ Hours<br />9 AM - 6 PM</div>
+    </div>
+
+    <div class="form-section">
+
+        <!-- FORM -->
+        <div class="form-box">
+            <h4>Send us a Message</h4>
+
+            @using (Html.BeginForm("Contact", "Home", FormMethod.Post))
+            {
+                <div class="form-group">
+                    <label>Full Name</label>
+                    @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    @Html.TextBoxFor(m => m.Email, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group">
+                    <label>Subject</label>
+                    @Html.TextBoxFor(m => m.Subject, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.Subject, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group">
+                    <label>Message</label>
+                    @Html.TextAreaFor(m => m.Message, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.Message, "", new { @class = "text-danger" })
+                </div>
+
+                <button type="submit" class="btn-submit">Send Message</button>
+            }
+        </div>
+
+        <!-- SIDE INFO -->
+        <div class="side-box">
+            <div class="card">
+                <h5>Why Contact Us?</h5>
+                <ul>
+                    <li>Product queries</li>
+                    <li>Order help</li>
+                    <li>Partnership</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h5>Quick Response</h5>
+                <p>We reply within 24 hours.</p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,144 @@
+﻿@{
+    ViewBag.Title = "Home";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+<section class="hero-section">
+    <div class="container hero-container">
+        <div class="hero-left">
+            <span class="tag">Celebrating Handcrafted Traditions</span>
+            <h1>Discover the Art of Handmade Treasures</h1>
+            <p>
+                HastkalaHub brings together artisans and art lovers.
+                Experience the beauty of traditional craftsmanship and support the hands that create these timeless pieces.
+            </p>
+            <div class="hero-buttons">
+                <a href="" class="btn btn-primary">Explore Products</a>
+                <a href="#" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+
+        <div class="hero-right">
+            <img src="~/Images/hero.jpg" alt="Hero Image" />
+        </div>
+    </div>
+</section>
+
+<section class="why-section">
+    <div class="container">
+        <h2>Why Choose HastkalaHub</h2>
+        <p class="section-subtitle">
+            Join a vibrant community dedicated to preserving heritage and celebrating the skill of handmade creators.
+        </p>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">◌</div>
+                <h3>Authentic Handicrafts</h3>
+                <p>Discover unique handmade items crafted by skilled artisans.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">♺</div>
+                <h3>Support Artisans</h3>
+                <p>Connect directly with craftspeople and their traditions.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">▣</div>
+                <h3>Curated Collection</h3>
+                <p>Browse carefully selected handcrafted and contemporary items.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">✧</div>
+                <h3>Quality Guaranteed</h3>
+                <p>Every item is verified for authenticity and craftsmanship.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="craft-section">
+    <div class="container">
+        <h2>Handcrafted with Love</h2>
+        <p class="section-subtitle">Every piece tells a story of tradition and skill.</p>
+
+        <div class="craft-grid">
+            <div class="craft-card">
+                <img src="~/Images/pottery.jpg" alt="Traditional Pottery" />
+                <div class="craft-overlay">Traditional Pottery</div>
+            </div>
+
+            <div class="craft-card">
+                <img src="~/Images/textile.jpg" alt="Handwoven Textiles" />
+                <div class="craft-overlay">Handwoven Textiles</div>
+            </div>
+
+            <div class="craft-card">
+                <img src="~/Images/workshop.jpg" alt="Artisan Workshops" />
+                <div class="craft-overlay">Artisan Workshops</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="container cta-content">
+        <h2>Ready to Begin Your Journey?</h2>
+        <p>
+            Join thousands of art lovers and artisans today. Create your account today and be part of the handmade movement.
+        </p>
+        <a asp-controller="Account" asp-action="Register" class="btn btn-light">Create Your Account</a>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container footer-grid">
+        <div class="footer-col">
+            <div class="logo footer-logo">
+                <span class="logo-icon">◎</span>
+                <span class="logo-text">HastkalaHub</span>
+            </div>
+            <p>
+                Celebrating the spirit of handmade craft and supporting artisan communities.
+            </p>
+        </div>
+
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="#">Browse Products</a></li>
+                <li><a asp-controller="Home" asp-action="About">About</a></li>
+                <li><a href="#">Contact</a></li>
+                <li><a href="#">Feedback</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Customer Service</h4>
+            <ul>
+                <li><a href="#">Shipping Info</a></li>
+                <li><a href="#">Returns</a></li>
+                <li><a href="#">FAQs</a></li>
+                <li><a href="#">Terms & Policies</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Connect With Us</h4>
+            <div class="social-icons">
+                <span>◎</span>
+                <span>◉</span>
+                <span>◌</span>
+            </div>
+            <p>Newsletter coming soon!</p>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © 2025 HastkalaHub. All rights reserved. Crafted with care and love.
+    </div>
+</footer>

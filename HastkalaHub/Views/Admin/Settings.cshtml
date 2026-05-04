@@ -1,0 +1,94 @@
+﻿@model HastkalaHub.Models.SettingsViewModel
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="p-6 space-y-6 bg-gray-50">
+    <div class="flex justify-between items-center">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-800">Settings</h1>
+            <p class="text-gray-600 text-sm">Manage your admin preferences</p>
+        </div>
+    </div>
+
+    <form asp-action="SaveSettings" method="post" class="space-y-6">
+        <div class="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
+            <div class="p-4 border-b bg-gray-50 flex items-center gap-2">
+                <i class="fa-solid fa-lock text-orange-500"></i>
+                <h2 class="font-semibold">Security Settings</h2>
+            </div>
+            <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Current Password</label>
+                    <input type="password" asp-for="CurrentPassword" class="mt-1 w-full p-2 border rounded-md" placeholder="Enter current password">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">New Password</label>
+                    <input type="password" asp-for="NewPassword" class="mt-1 w-full p-2 border rounded-md" placeholder="Enter new password">
+                </div>
+            </div>
+            <div class="px-6 pb-6">
+                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                    <span>Two-Factor Authentication</span>
+                    <input type="checkbox" asp-for="EnableTwoFactor" class="w-5 h-5">
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg border border-gray-200 shadow-sm">
+            <div class="p-4 border-b flex items-center gap-2">
+                <i class="fa-solid fa-bell text-green-500"></i>
+                <h2 class="font-semibold">Notification Settings</h2>
+            </div>
+            <div class="p-4 space-y-3">
+                @foreach (var item in new[] { "New Order Notifications", "User Registration", "Artisan Applications", "Product Reviews", "Low Stock Alerts" })
+                {
+                    <div class="flex items-center justify-between p-3 border-b last:border-0">
+                        <span class="text-sm">@item</span>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" checked class="sr-only peer">
+                            <div class="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:bg-blue-600 peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all"></div>
+                        </label>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg border border-gray-200 shadow-sm">
+            <div class="p-4 border-b flex items-center gap-2">
+                <i class="fa-solid fa-globe text-purple-500"></i>
+                <h2 class="font-semibold">Platform Settings</h2>
+            </div>
+            <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Platform Name</label>
+                    <input type="text" asp-for="PlatformName" class="mt-1 w-full p-2 border rounded-md">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Support Email</label>
+                    <input type="email" asp-for="SupportEmail" class="mt-1 w-full p-2 border rounded-md">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Default Language</label>
+                    <select asp-for="DefaultLanguage" class="mt-1 w-full p-2 border rounded-md">
+                        <option>English</option>
+                        <option>Hindi</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Currency</label>
+                    <select asp-for="Currency" class="mt-1 w-full p-2 border rounded-md">
+                        <option>INR (₹)</option>
+                        <option>USD ($)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex justify-end">
+            <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 flex items-center gap-2">
+                <i class="fa-solid fa-save"></i> Save All Changes
+            </button>
+        </div>
+    </form>
+</div>

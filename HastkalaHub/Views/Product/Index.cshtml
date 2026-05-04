@@ -1,0 +1,90 @@
+﻿@model HastkalaHub.Models.ProductViewModel
+
+<div style="background-color: #fcf9f5; min-height: 100vh; padding-bottom: 50px;">
+    @* ટાઈટલ સેક્શન *@
+    <div class="container text-center pt-5 pb-4">
+        <h1 style="color: #4a2c2a; font-weight: bold; font-family: 'Playfair Display', serif;">Handcrafted Products</h1>
+        <p class="text-muted">Discover unique, authentic handicrafts made by skilled artisans</p>
+    </div>
+
+    @* સર્ચ અને શોર્ટિંગ ફિલ્ટર બાર *@
+    <div class="container mb-4">
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                <form method="get" asp-action="Index" class="input-group shadow-sm" style="border-radius: 12px; overflow: hidden; background: white;">
+                    <span class="input-group-text bg-white border-0"><i class="fas fa-search text-muted"></i></span>
+
+                    @* સર્ચ ઇનપુટ *@
+                    <input type="text" name="searchTerm" value="@Model.SearchTerm" class="form-control border-0" placeholder="Search products, artisans..." style="height: 50px; outline: none;">
+
+                    @* કેટેગરી સાચવી રાખવા માટે *@
+                    <input type="hidden" name="category" value="@Model.SelectedCategory" />
+
+                    @* સોર્ટિંગ ડ્રોપડાઉન *@
+                    <select name="sortBy" class="form-select border-0 text-muted" style="max-width: 180px; cursor: pointer; border-left: 1px solid #eee !important;" onchange="this.form.submit()">
+                        <option value="">Featured</option>
+                        <option value="PriceLow" selected="@(ViewBag.CurrentSort == "PriceLow")">Price: Low to High</option>
+                        <option value="PriceHigh" selected="@(ViewBag.CurrentSort == "PriceHigh")">Price: High to Low</option>
+                        <option value="Rating" selected="@(ViewBag.CurrentSort == "Rating")">Highest Rated</option>
+                        <option value="NameAZ" selected="@(ViewBag.CurrentSort == "NameAZ")">Name: A to Z</option>
+                    </select>
+
+                    <button type="submit" class="btn btn-dark px-4">Search</button>
+                </form>
+            </div>
+        </div>
+
+        @* કેટેગરી બટન્સ *@
+        <div class="d-flex justify-content-center flex-wrap gap-2 mt-4">
+            <a href="@Url.Action("Index", new { searchTerm = Model.SearchTerm, sortBy = ViewBag.CurrentSort })"
+               class="btn btn-sm @(string.IsNullOrEmpty(Model.SelectedCategory) ? "btn-dark" : "btn-outline-dark")" style="border-radius: 20px; padding: 5px 20px;">All</a>
+
+            @foreach (var cat in Model.Categories)
+            {
+                <a href="@Url.Action("Index", new { category = cat, searchTerm = Model.SearchTerm, sortBy = ViewBag.CurrentSort })"
+                   class="btn btn-sm @(Model.SelectedCategory == cat ? "btn-dark" : "btn-outline-dark")" style="border-radius: 20px; padding: 5px 20px;">@cat</a>
+            }
+        </div>
+        <p class="mt-3 text-muted small text-center">Showing @Model.Products.Count products</p>
+    </div>
+
+    @* પ્રોડક્ટ ગ્રીડ *@
+    <div class="container">
+        <div class="row g-4">
+            @foreach (var item in Model.Products)
+            {
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="card h-100 border-0 shadow-sm product-card" style="border-radius: 15px; overflow: hidden; transition: 0.3s;">
+                        <div style="position: relative;">
+                            <img src="@item.Image" class="card-img-top" style="height: 250px; object-fit: cover;" alt="@item.Name">
+                            <span class="badge" style="position: absolute; top: 10px; right: 10px; background: rgba(139, 69, 19, 0.8);">@item.Category</span>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="fw-bold mb-1" style="color: #4a2c2a;">@item.Name</h6>
+                            <p class="text-muted small mb-1">by @item.Artisan</p>
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="text-warning small"><i class="fas fa-star"></i> @item.Rating</span>
+                                <span class="text-muted small ms-1">(124)</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="fw-bold fs-5">₹@item.Price</span>
+                                <div class="d-flex gap-2">
+                                    @* વિશલિસ્ટ અને કાર્ટ લિંક્સ *@
+                                    <a href="/Wishlist/Add/@item.Id" class="btn btn-sm btn-outline-secondary" style="border-radius: 8px;"><i class="far fa-heart"></i></a>
+                                    <a href="/Cart/Add/@item.Id" class="btn btn-sm text-white" style="background: #8b4513; border-radius: 8px;"><i class="fas fa-shopping-cart"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+    }
+</style>

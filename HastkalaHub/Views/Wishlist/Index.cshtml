@@ -1,0 +1,145 @@
+﻿@model List<HastkalaHub.Models.ProductItem>
+
+@{
+    ViewBag.Title = "Wishlist";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .container {
+        max-width: 1200px;
+        margin: auto;
+        padding: 20px;
+    }
+
+    .title {
+        font-size: 28px;
+        font-weight: bold;
+        margin-top: 30px;
+    }
+
+    .subtitle {
+        color: gray;
+        margin-bottom: 20px;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+
+    .card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid #ddd;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+    .content {
+        padding: 15px;
+    }
+
+    .price {
+        color: #8b4513;
+        font-weight: bold;
+        margin: 10px 0;
+        font-size: 18px;
+    }
+
+    .btn-cart {
+        background: #8b4513;
+        color: white;
+        padding: 10px;
+        border: none;
+        width: 80%;
+        border-radius: 6px;
+        text-decoration: none;
+        text-align: center;
+        display: inline-block;
+    }
+
+        .btn-cart:hover {
+            background: #5a2d0c;
+            color: white;
+        }
+
+    .remove {
+        border: 1px solid #ccc;
+        padding: 8px 12px;
+        border-radius: 6px;
+        text-align: center;
+        color: red;
+        text-decoration: none;
+    }
+
+        .remove:hover {
+            background: #fff1f1;
+        }
+
+    .actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        margin-top: 10px;
+    }
+
+    .empty {
+        text-align: center;
+        padding: 80px;
+    }
+
+    /* Mobile Responsive */
+    @@media (max-width: 768px) {
+        .grid {
+            grid-template-columns: repeat(1, 1fr);
+        }
+    }
+</style>
+
+<div class="container">
+    <div class="title">My Wishlist</div>
+    <div class="subtitle">@Model.Count item(s) saved</div>
+
+    @if (Model == null || Model.Count == 0)
+    {
+        <div class="empty">
+            <h3>Your Wishlist is Empty 😔</h3>
+            <a href="/Product/Index" class="btn-cart" style="width: auto; padding: 10px 30px;">Browse Products</a>
+        </div>
+    }
+    else
+    {
+        <div class="grid">
+            @foreach (var item in Model)
+            {
+                <div class="card">
+                    <img src="@item.Image" onerror="this.src='/images/default.jpg';" />
+
+                    <div class="content">
+                        <h4>@item.Name</h4>
+                        <p style="font-size:13px; color: #666;">by @item.Artisan</p>
+                        <div class="price">₹@item.Price</div>
+
+                        <div class="actions">
+                            <a href="/Cart/Add/@item.Id" class="btn-cart">
+                                🛒 Add to Cart
+                            </a>
+
+                            <a href="/Wishlist/Remove/@item.Id" class="remove" title="Remove">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
